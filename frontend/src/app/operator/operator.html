@@ -1,22 +1,22 @@
 <div class="page">
   <header class="page-header">
     <div>
-      <h1>Operatör Paneli</h1>
-      <p>Gelen ihbarları sınıflandırın ve durumlarını yönetin.</p>
+      <h1>Operator console</h1>
+      <p>Triage incoming cases and manage their workflow status.</p>
     </div>
-    <button class="btn btn-secondary" (click)="reload()" [disabled]="loading()">Yenile</button>
+    <button class="btn btn-secondary" (click)="reload()" [disabled]="loading()">Refresh</button>
   </header>
 
   <div class="toolbar">
-    <label class="filter-label" for="status-filter">Durum filtresi:</label>
+    <label class="filter-label" for="status-filter">Status filter:</label>
     <select
       id="status-filter"
       class="filter-select"
       [value]="statusFilter()"
       (change)="onFilterChange($event)"
-      aria-label="Duruma göre filtrele"
+      aria-label="Filter by status"
     >
-      <option value="">Tümü</option>
+      <option value="">All statuses</option>
       @for (s of statuses; track s) {
         <option [value]="s">{{ statusLabels[s] }}</option>
       }
@@ -28,14 +28,14 @@
   }
 
   @if (loading()) {
-    <p class="muted">Yükleniyor…</p>
+    <p class="muted">Loading…</p>
   } @else if (cases().length === 0) {
     <div class="card empty">
       @if (statusFilter()) {
-        <p>Bu durumda vaka yok.</p>
+        <p>No cases have this status.</p>
       } @else {
-        <p>Henüz ihbar yok.</p>
-        <a routerLink="/report" class="btn btn-primary">İlk İhbarı Ver</a>
+        <p>No cases have been reported yet.</p>
+        <a routerLink="/report" class="btn btn-primary">Report the first case</a>
       }
     </div>
   } @else {
@@ -43,12 +43,12 @@
       <table>
         <thead>
           <tr>
-            <th>Başlık</th>
-            <th>Kategori</th>
-            <th>Durum</th>
-            <th>Konum</th>
-            <th>Oluşturulma</th>
-            <th>İşlem</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Location</th>
+            <th>Created</th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody>
@@ -66,7 +66,7 @@
                   [value]="c.status"
                   (change)="onStatusChange(c, $event)"
                   [disabled]="updating()[c.id]"
-                  [attr.aria-label]="'Durum değiştir: ' + c.title"
+                  [attr.aria-label]="'Change status: ' + c.title"
                 >
                   @for (s of statuses; track s) {
                     <option [value]="s">{{ statusLabels[s] }}</option>
@@ -81,23 +81,23 @@
         </tbody>
       </table>
 
-      <nav class="pagination" aria-label="Sayfalama">
+      <nav class="pagination" aria-label="Pagination">
         <button
           class="btn btn-secondary"
           (click)="previousPage()"
           [disabled]="page() === 0"
         >
-          ← Önceki
+          ← Previous
         </button>
         <span class="page-info">
-          Sayfa {{ page() + 1 }} / {{ totalPages() }}, toplam {{ totalElements() }} vaka
+          Page {{ page() + 1 }} / {{ totalPages() }}, {{ totalElements() }} total cases
         </span>
         <button
           class="btn btn-secondary"
           (click)="nextPage()"
           [disabled]="page() + 1 >= totalPages()"
         >
-          Sonraki →
+          Next →
         </button>
       </nav>
     </div>

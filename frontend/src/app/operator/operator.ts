@@ -59,7 +59,7 @@ export class Operator implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.loadError.set('Vakalar yüklenemedi. Backend çalışıyor mu? (http://localhost:8080)');
+        this.loadError.set('Cases could not be loaded. Is the backend running?');
         this.loading.set(false);
       },
     });
@@ -109,7 +109,7 @@ export class Operator implements OnInit {
         const apiError = err.error as ApiError | null;
         this.transitionErrors.update((m) => ({
           ...m,
-          [c.id]: apiError?.error ?? 'Durum güncellenemedi.',
+          [c.id]: apiError?.error ?? 'The status could not be updated.',
         }));
         this.updating.update((m) => ({ ...m, [c.id]: false }));
         // Dropdown'u gerçek duruma geri al

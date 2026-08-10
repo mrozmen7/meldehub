@@ -58,19 +58,19 @@ export interface Page<T> {
   size: number;
 }
 
-/** UI etiketleri (Türkçe) */
+/** User-facing labels (English portfolio locale). */
 export const CATEGORY_LABELS: Record<CaseCategory, string> = {
-  POTHOLE: 'Yol Çukuru',
-  LIGHTING: 'Aydınlatma Arızası',
-  WASTE: 'Çöp / Atık',
-  NOISE: 'Gürültü Şikâyeti',
-  OTHER: 'Diğer',
+  POTHOLE: 'Pothole',
+  LIGHTING: 'Lighting fault',
+  WASTE: 'Waste collection',
+  NOISE: 'Noise complaint',
+  OTHER: 'Other',
 };
 
 export const STATUS_LABELS: Record<CaseStatus, string> = {
-  NEW: 'Yeni',
-  TRIAGED: 'Sınıflandırıldı',
-  IN_PROGRESS: 'İşlemde',
-  RESOLVED: 'Çözüldü',
-  CLOSED: 'Kapatıldı',
+  NEW: 'New',
+  TRIAGED: 'Triaged',
+  IN_PROGRESS: 'In progress',
+  RESOLVED: 'Resolved',
+  CLOSED: 'Closed',
 };

@@ -2,11 +2,11 @@ package ch.meldehub.api;
 
 import ch.meldehub.config.JwtService;
 import ch.meldehub.domain.Role;
+import ch.meldehub.support.ContainerizedIntegrationTest;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -20,16 +20,15 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * Uçtan uca API testi — gerçek servis + gerçek repository (H2 ile).
+ * Uçtan uca API testi — gerçek servis + gerçek PostgreSQL repository.
  * Katmanları mock'lamayız; amaç: HTTP'den veritabanına tam yolculuk.
  *
  * CASE-201 sonrası tüm istekler GERÇEK JWT taşır: token'lar JwtService ile
  * üretilir, gerçek güvenlik filtre zinciri (JWT filter + yetki kuralları)
  * her istekte işler. Rol kuralları: POST → CITIZEN/OPERATOR, GET/PATCH → OPERATOR.
  */
-@SpringBootTest
 @AutoConfigureMockMvc
-class CaseApiIntegrationTest {
+class CaseApiIntegrationTest extends ContainerizedIntegrationTest {
 
     @Autowired
     private MockMvc mvc;

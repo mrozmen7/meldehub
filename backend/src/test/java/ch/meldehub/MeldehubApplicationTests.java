@@ -1,10 +1,9 @@
 package ch.meldehub;
 
+import ch.meldehub.support.ContainerizedIntegrationTest;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class MeldehubApplicationTests {
+class MeldehubApplicationTests extends ContainerizedIntegrationTest {
 
     @Test
     void contextLoads() {

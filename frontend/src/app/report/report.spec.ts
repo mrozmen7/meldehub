@@ -80,7 +80,7 @@ describe('Report (ihbar formu)', () => {
     component.form.controls.title.markAsTouched();
 
     expect(component.hasError('title')).toBe(true);
-    expect(component.errorText('title')).toBe('Bu alan zorunludur.');
+    expect(component.errorText('title')).toBe('This field is required.');
   });
 
   it('geçerli form gönderildiğinde POST atılmalı ve başarı durumunda form temizlenmeli', () => {
