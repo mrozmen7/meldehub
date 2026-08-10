@@ -61,6 +61,7 @@ Agent'lar ve insanlar aynı dili konuşsun diye. Belirsizlik varsa bu dosya hake
 - **Zengin domain modeli (rich domain model):** İş kurallarının servis yerine domain nesnesinin içinde yaşaması (ör. `Case.changeStatus`). Kural atlatılamaz.
 - **Durum makinesi (state machine):** Bir nesnenin hangi durumdan hangi duruma geçebileceğinin kurallı listesi (NEW→TRIAGED→...→CLOSED).
 - **H2:** Bellek içi test veritabanı; testler gerçek PostgreSQL istemeden koşar.
+- **Testcontainers:** JUnit çalışırken Docker üzerinde geçici PostgreSQL veya Kafka gibi gerçek bağımlılıkları başlatan test kütüphanesi. Lokal ve CI ortamında aynı altyapı ailesini doğrulamaya yarar; Docker gerektirir.
 - **Bean Validation:** `@NotBlank`, `@Email` gibi anotasyonlarla giriş verisi denetimi; controller'da `@Valid` ile devreye girer.
 
 ## Messaging / Kafka terimleri

@@ -1,7 +1,7 @@
 <div class="page login-page">
   <header class="page-header">
-    <h1>Giriş Yap</h1>
-    <p>İhbar vermek veya operatör paneline erişmek için giriş yapınız.</p>
+    <h1>Sign in</h1>
+    <p>Sign in to report a case or access the operator console.</p>
   </header>
 
   @if (errorMessage(); as msg) {
@@ -10,21 +10,21 @@
 
   <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="card form login-card">
     <div class="field">
-      <label for="username">Kullanıcı Adı *</label>
+      <label for="username">Username *</label>
       <input
         id="username"
         type="text"
         formControlName="username"
         autocomplete="username"
-        placeholder="Örn. citizen"
+        placeholder="e.g. citizen"
       />
       @if (form.controls.username.invalid && form.controls.username.touched) {
-        <small class="field-error">Bu alan zorunludur.</small>
+        <small class="field-error">This field is required.</small>
       }
     </div>
 
     <div class="field">
-      <label for="password">Şifre *</label>
+      <label for="password">Password *</label>
       <input
         id="password"
         type="password"
@@ -33,12 +33,12 @@
         placeholder="••••••••"
       />
       @if (form.controls.password.invalid && form.controls.password.touched) {
-        <small class="field-error">Bu alan zorunludur.</small>
+        <small class="field-error">This field is required.</small>
       }
     </div>
 
     <button type="submit" class="btn btn-primary" [disabled]="submitting()">
-      {{ submitting() ? 'Giriş yapılıyor…' : 'Giriş Yap' }}
+      {{ submitting() ? 'Signing in…' : 'Sign in' }}
     </button>
   </form>
 </div>

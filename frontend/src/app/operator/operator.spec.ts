@@ -158,7 +158,7 @@ describe('Operator (sayfalama + filtre)', () => {
       .expectOne('/api/cases?page=0&size=20')
       .flush('hata', { status: 500, statusText: 'Server Error' });
 
-    expect(component.loadError()).toContain('yüklenemedi');
+    expect(component.loadError()).toContain('could not be loaded');
     expect(component.loading()).toBe(false);
   });
 
@@ -169,8 +169,8 @@ describe('Operator (sayfalama + filtre)', () => {
     fixture.detectChanges();
 
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelector('.page-info')?.textContent).toContain('Sayfa 1 / 3');
-    expect(el.querySelector('.page-info')?.textContent).toContain('42 vaka');
+    expect(el.querySelector('.page-info')?.textContent).toContain('Page 1 / 3');
+    expect(el.querySelector('.page-info')?.textContent).toContain('42 total cases');
   });
 
   it('filtre dropdownu Tümü + 5 durum seçeneği içermeli', async () => {
@@ -183,6 +183,6 @@ describe('Operator (sayfalama + filtre)', () => {
     const options = Array.from(
       el.querySelectorAll('#status-filter option')
     ).map((o) => o.textContent?.trim());
-    expect(options).toEqual(['Tümü', 'Yeni', 'Sınıflandırıldı', 'İşlemde', 'Çözüldü', 'Kapatıldı']);
+    expect(options).toEqual(['All statuses', 'New', 'Triaged', 'In progress', 'Resolved', 'Closed']);
   });
 });

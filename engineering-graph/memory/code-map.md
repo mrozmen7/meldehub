@@ -13,6 +13,7 @@ neyin nerede olduğunu öğrenir. Yapı değiştikçe bu dosya GÜNCELLENİR.
 | `engineering-graph/checkpoints/` | Sistem | graph.db + task-package.json + evidence.md (runtime, gitignore'lu) | — |
 | `engineering-graph/memory/` | Herkes | ADR'ler, code-map, glossary, evidence şablonu | Her agent okur/yazar |
 | `backend/` | spring-architect, kafka-expert | Case domain + Kafka: case-created event'i, routing consumer, DLQ; Angular Faz 10'da | PostgreSQL, Kafka |
+| `backend/src/test/java/ch/meldehub/support/` | Test infrastructure | Shared PostgreSQL + Kafka Testcontainers base; Flyway resets the schema before each integration test | Spring test context, Flyway, Docker |
 | `frontend/` | angular-expert | Angular panel (Faz 10'da dolacak) | Backend API |
 | `infra/` | İnsan + agent | Docker Compose: Kafka, PostgreSQL, Prometheus | Tüm servisler |
 | `scripts/` | İnsan | run-quality-checks.sh, security-scan.sh, worktree-new.sh | Gate'ler + CI |

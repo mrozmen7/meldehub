@@ -2,11 +2,11 @@ package ch.meldehub.api;
 
 import ch.meldehub.config.JwtService;
 import ch.meldehub.domain.Role;
+import ch.meldehub.support.ContainerizedIntegrationTest;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -24,13 +24,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * CASE-233 — sayfalama + durum filtresi uçtan uca testleri.
  *
- * Test bağlamı (ve H2) sınıflar arası paylaşıldığı için mutlak
+ * Her testten önce gerçek PostgreSQL şeması yeniden kurulduğu için mutlak
  * totalElements yerine "önce/sonra farkı" doğrulanır:
  * önce mevcut toplam okunur, sonra N vaka eklenir, toplam N artmalı.
  */
-@SpringBootTest
 @AutoConfigureMockMvc
-class CasePaginationApiTest {
+class CasePaginationApiTest extends ContainerizedIntegrationTest {
 
     @Autowired
     private MockMvc mvc;

@@ -1,23 +1,14 @@
-# Test profili — GERÇEK PostgreSQL yerine bellek içi H2.
-# İlke: testler dış bağımlılık istemez; CI'da sıfır kurulumla koşar.
-# NOT: bu dosya main application.yml'in ÜZERİNE YAZAR (birleşmez) —
-# app.* anahtarları burada da olmalı.
+# Test profili — PostgreSQL ve Kafka Testcontainers tarafından sağlanır.
+# Gerçek veritabanı şeması Flyway ile kurulur; H2 dialect farkı veya makinedeki
+# localhost Kafka broker'ı test sonucunu etkileyemez.
 spring:
-  datasource:
-    url: jdbc:h2:mem:meldehub-test
-    driver-class-name: org.h2.Driver
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: validate
   flyway:
-    # Test stratejisi (b): Flyway testte KAPALI, şema create-drop ile kurulur.
-    # Gerekçe: test ilkesi "dış bağımlılık istemez"; H2'de migration koşturmak
-    # PostgreSQL şemasını doğrulamaz (sahte güven + dialect drift riski).
-    # Migration'ın gerçek doğrulaması docker-compose'taki gerçek PostgreSQL'de yapılır.
-    enabled: false
+    enabled: true
+    clean-disabled: false
   kafka:
-    # @EmbeddedKafka varsa broker adresini test enjekte eder; yoksa localhost
-    bootstrap-servers: ${spring.embedded.kafka.brokers:localhost:9092}
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
@@ -33,8 +24,7 @@ app:
   kafka:
     case-created-topic: case-created
   outbox:
-    # 10 dk: testler relay'i ELLE tetikler (relay.publishPending()) — scheduler'ın
-    # test ortasında kendiliğinden çalışması flaky sonuç doğurur, fiilen kapalı.
+    # Testler relay'i elle tetikler; scheduler test ortasında kendiliğinden çalışmaz.
     relay-delay-ms: 600000
   jwt:
     # Test secret — main application.yml yerine BU dosya yüklendiği için burada da olmalı

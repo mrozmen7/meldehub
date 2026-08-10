@@ -44,12 +44,12 @@ export class Report {
     return control.invalid && (control.dirty || control.touched);
   }
 
-  /** Alanın ilk hatasına karşılık gelen Türkçe mesaj. */
+  /** Returns the first user-facing validation error for a form field. */
   errorText(field: keyof typeof this.form.controls): string {
     const control = this.form.controls[field];
-    if (control.hasError('required')) return 'Bu alan zorunludur.';
-    if (control.hasError('email')) return 'Geçerli bir e-posta adresi giriniz.';
-    if (control.hasError('maxlength')) return 'Açıklama en fazla 2000 karakter olabilir.';
+    if (control.hasError('required')) return 'This field is required.';
+    if (control.hasError('email')) return 'Enter a valid email address.';
+    if (control.hasError('maxlength')) return 'Description must not exceed 2,000 characters.';
     return '';
   }
 
@@ -75,7 +75,7 @@ export class Report {
         this.submitting.set(false);
         const apiError = err.error as ApiError | null;
         this.errorMessage.set(
-          apiError?.error ?? 'İhbar gönderilemedi. Lütfen daha sonra tekrar deneyiniz.'
+          apiError?.error ?? 'The case could not be submitted. Please try again later.'
         );
       },
     });

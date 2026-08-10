@@ -53,7 +53,7 @@ export class Login {
       error: (err: HttpErrorResponse) => {
         this.submitting.set(false);
         const apiError = err.error as ApiError | null;
-        this.errorMessage.set(apiError?.error ?? 'Giriş yapılamadı. Lütfen tekrar deneyiniz.');
+        this.errorMessage.set(apiError?.error ?? 'Sign-in failed. Please try again.');
       },
     });
   }

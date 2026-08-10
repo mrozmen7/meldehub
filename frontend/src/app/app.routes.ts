@@ -6,19 +6,19 @@ import { Report } from './report/report';
 import { Operator } from './operator/operator';
 
 export const routes: Routes = [
-  { path: 'login', component: Login, title: 'MeldeHub — Giriş' },
+  { path: 'login', component: Login, title: 'MeldeHub — Sign in' },
   // Vatandaş da giriş yapar (kamu gerçekçiliği) — ihbar CITIZEN + OPERATOR'a açık
   {
     path: 'report',
     component: Report,
-    title: 'MeldeHub — İhbar Ver',
+    title: 'MeldeHub — Report a case',
     canActivate: [roleGuard('CITIZEN', 'OPERATOR')],
   },
   // Operatör paneli sadece OPERATOR rolüne
   {
     path: 'operator',
     component: Operator,
-    title: 'MeldeHub — Operatör Paneli',
+    title: 'MeldeHub — Operator console',
     canActivate: [roleGuard('OPERATOR')],
   },
   { path: '', pathMatch: 'full', redirectTo: 'report' },

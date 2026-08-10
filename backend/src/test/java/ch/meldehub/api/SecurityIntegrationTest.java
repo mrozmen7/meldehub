@@ -4,11 +4,11 @@ import ch.meldehub.config.JwtService;
 import ch.meldehub.domain.AppUser;
 import ch.meldehub.domain.AppUserRepository;
 import ch.meldehub.domain.Role;
+import ch.meldehub.support.ContainerizedIntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
@@ -24,12 +24,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  *
  * Gerçek filtre zinciri test edilir (test profilinde security KAPALI değildir):
  * JWT filtresi → yetki kuralları → 401/403 hata biçimi.
- * Seed kullanıcılar H2'ye repository ile eklenir (Flyway testte kapalı — Faz 11 kararı;
- * V2 migration'ın gerçek doğrulaması docker-compose'taki PostgreSQL'de yapılır).
+ * Flyway V2 migration'ı PostgreSQL Testcontainer'a demo kullanıcılarını ekler.
  */
-@SpringBootTest
 @AutoConfigureMockMvc
-class SecurityIntegrationTest {
+class SecurityIntegrationTest extends ContainerizedIntegrationTest {
 
     @Autowired
     private MockMvc mvc;

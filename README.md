@@ -1,15 +1,39 @@
 # MeldeHub
 
-A municipal case-routing platform (citizen reports → Kafka events → department routing)
-— and the Engineering Graph system that built it.
+**Deutsch.** MeldeHub ist eine technische Referenz für die digitale Erfassung und
+nachvollziehbare Weiterleitung kommunaler Meldungen. Eine Meldung wird über eine Angular-Oberfläche
+erfasst, in PostgreSQL gespeichert und über einen Transactional Outbox an Kafka übergeben. Ein
+Consumer ordnet die Kategorie der zuständigen Fachstelle zu. Rollen, Statusübergänge und API-Zugriff
+werden im Spring-Boot-Backend durchgesetzt.
 
-Citizen reports arrive via web form; each new case publishes a `case-created` event to
-Kafka, and a routing consumer maps the category to the responsible municipal department.
-Frontend (Angular) and backend (Spring Boot) are served from a single origin (nginx)
-in production — see ADR-0007.
+**English.** MeldeHub is a technical reference for capturing and traceably routing municipal case
+reports. An Angular UI submits a report, Spring Boot persists it to PostgreSQL, and a transactional
+outbox relays a `case-created` event to Kafka. A consumer maps the category to the responsible
+department. The backend enforces roles, workflow transitions, and API access.
 
-Built as a production-minded reference: versioned schema migrations, role-based security,
-automated quality gates, and architecture decisions recorded as ADRs.
+This is an independent reference application, not a deployment for a real municipality or a
+customer system.
+
+## What this reference demonstrates
+
+- Angular 22 and Spring Boot 3.5 / Java 21 behind one nginx origin
+- PostgreSQL schema migrations with Flyway and a role-protected REST API
+- A controlled case state machine: `NEW → TRIAGED → IN_PROGRESS → RESOLVED → CLOSED`
+- Transactional outbox publication to Kafka with at-least-once delivery and consumer retry / DLT
+- Automated verification with real PostgreSQL and Kafka Testcontainers, frontend tests, coverage,
+  and a pattern-based secret check
+
+## Screenshots
+
+The screenshots show the locally running Docker Compose application with demonstrative data.
+
+### Case report form
+
+![Case report form](docs/assets/screenshots/case-report-form.png)
+
+### Operator case management
+
+![Operator case management](docs/assets/screenshots/operator-panel.png)
 
 ## Quick start (Docker)
 
@@ -55,7 +79,7 @@ Shut down: `docker compose down` (add `-v` to wipe data).
 | Persistence | PostgreSQL, Flyway migrations (V1 cases, V2 users), Hibernate `validate` |
 | Security | JWT login, roles CITIZEN / OPERATOR, stateless filter chain, 401/403 JSON errors (ADR-0009) |
 | Frontend | Angular 22, standalone components, reactive forms, route guards, HTTP interceptor |
-| Quality | CI gates: backend tests + JaCoCo ≥ 80 %, frontend tests, secret scan — same scripts locally and in CI |
+| Quality | CI gates: backend tests with PostgreSQL + Kafka Testcontainers, JaCoCo ≥ 80 %, frontend tests and a pattern-based secret check — same scripts locally and in CI |
 | Delivery | Multi-stage Dockerfiles, single-command compose stack, single origin (no CORS) |
 
 Demo users (seeded by Flyway V2, both with password `meldehub123`):
@@ -85,13 +109,12 @@ cd frontend && npm test -- --watch=false
 ./scripts/run-quality-checks.sh       # all gates in one run
 ```
 
-## This repository is two things
+## Engineering Graph background (secondary)
 
-1. **The product:** a case-routing platform that normalizes citizen reports and
-   forwards them to the right department over Kafka.
-2. **The process:** the agentic engineering system that built it — specialist agents,
-   isolated worktrees, automated quality/security gates, human approval checkpoints,
-   and repository memory (ADR-based persistent decisions).
+The `engineering-graph/` directory documents an agent-assisted development process: specialist
+roles, isolated worktrees, automated quality/security gates, human approval checkpoints, and
+ADR-based repository memory. It is not part of the MeldeHub runtime product and is intentionally
+secondary to the municipal case-routing application.
 
 ## Repository map
 
