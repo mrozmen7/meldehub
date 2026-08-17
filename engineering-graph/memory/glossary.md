@@ -53,6 +53,7 @@ Agent'lar ve insanlar aynı dili konuşsun diye. Belirsizlik varsa bu dosya hake
 - **pom.xml:** Maven projesinin kimlik kartı: bağımlılıklar, Java sürümü, build ayarları.
 - **Actuator:** Spring Boot'un üretim izleme eklentisi; `/actuator/health` endpoint'i uygulamanın nabzını dışarı verir (Kubernetes probe'ları buraya bağlanır).
 - **Duman testi (smoke test):** "Uygulama ayağa kalkıyor mu?" sorusunu soran en temel test (Spring'de `contextLoads`). Adı elektronikten gelir: prize tak, duman çıkıyor mu bak.
+- **Test izolasyonu:** Testin sonucu Docker, ağ, geliştiricinin ortam değişkeni veya ortak bir dış servis yerine yalnızca testin kurduğu kontrollü bağımlılıklara dayanmalıdır. MeldeHub Kafka olay testleri bunun için `@EmbeddedKafka` kullanır.
 - **JPA (Jakarta Persistence):** Java nesnelerini veritabanı tablolarına bağlayan standart; SQL yazmadan kayıt okur/yazarsın.
 - **Entity:** Veritabanı tablosunun Java sınıfı hali (`@Entity`). Bizde: `Case` ↔ `cases` tablosu.
 - **Repository:** Veritabanı kapısı arayüzü; Spring Data JPA implementasyonu çalışma zamanında kendisi üretir.

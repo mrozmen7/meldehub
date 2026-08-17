@@ -18,6 +18,11 @@ spring:
   kafka:
     # @EmbeddedKafka varsa broker adresini test enjekte eder; yoksa localhost
     bootstrap-servers: ${spring.embedded.kafka.brokers:localhost:9092}
+    admin:
+      # Context/web testleri harici Kafka broker'ı açmaz. Kafka davranışını
+      # doğrulayan testler kendi @EmbeddedKafka broker'ını ve topic'lerini kurar.
+      # Bu ayar yalnızca src/test kapsamındadır; production topic yönetimini etkilemez.
+      auto-create: false
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
