@@ -15,7 +15,7 @@ neyin nerede olduğunu öğrenir. Yapı değiştikçe bu dosya GÜNCELLENİR.
 | `backend/` | spring-architect, kafka-expert | Case domain + Kafka: case-created event'i, routing consumer, DLQ; Angular Faz 10'da | PostgreSQL, Kafka |
 | `frontend/` | angular-expert | Angular panel (Faz 10'da dolacak) | Backend API |
 | `infra/` | İnsan + agent | Docker Compose: Kafka, PostgreSQL, Prometheus | Tüm servisler |
-| `k8s/base/` | Platform | Yerel Kubernetes için sürüm kontrollü temel manifestler; ilk kaynak `meldehub-dev` namespace'i | Docker Desktop yerel kümesi; ileride GitOps |
+| `k8s/base/` | Platform | Yerel Kubernetes için sürüm kontrollü temel manifestler: namespace ve backend Deployment probe/güvenlik sözleşmesi | Docker Desktop yerel kümesi; ileride GitOps |
 | `scripts/` | İnsan | run-quality-checks.sh, security-scan.sh, worktree-new.sh | Gate'ler + CI |
 | `docs/` | Herkes | Eğitim notları, diyagramlar, Kubernetes faz şartnameleri | — |
 

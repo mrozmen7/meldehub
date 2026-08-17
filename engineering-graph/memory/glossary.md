@@ -92,3 +92,9 @@ Agent'lar ve insanlar aynı dili konuşsun diye. Belirsizlik varsa bu dosya hake
 - **Desired state (istenen durum):** YAML ile tarif edilen hedef durum. Kubernetes denetleyicileri gerçek durumu bu hedefe yaklaştırmaya çalışır.
 - **kubectl:** İnsan veya CI'ın Kubernetes API'sine manifest uygulamak ve kaynak durumunu görmek için kullandığı komut satırı istemcisi.
 - **GitOps:** İstenen durumun Git'te tutulduğu, onaylı değişikliklerin bir teslim sistemi tarafından kümeye uzlaştırıldığı operasyon yaklaşımı. Yerel eğitimdeki doğrudan `kubectl apply` bunun production karşılığı değildir.
+- **Deployment:** İstenen sayıda aynı Pod'un çalışmasını ve güncelleme sırasında değiştirilmesini yöneten Kubernetes kaynağı.
+- **Replica:** Deployment'ın istediği aynı uygulama Pod'u kopyası. MeldeHub backend iki replica ile stateless çalışacak şekilde tasarlanır.
+- **Liveness probe (canlılık yoklaması):** Process gerçekten çalışıyor mu? Başarısızsa Kubernetes container'ı yeniden başlatır; dış bağımlılıkları burada ölçmek restart fırtınası yaratabilir.
+- **Readiness probe (hazırlık yoklaması):** Pod trafik almaya hazır mı? Başarısızsa Pod çalışır kalır ama Service trafik göndermez.
+- **Startup probe (başlangıç yoklaması):** Yavaş açılan uygulamaya başlangıç süresi tanır; başarılı olana kadar liveness/readiness kararlarını erteler.
+- **Resource request/limit:** Request scheduler'a Pod için ayrılması gereken asgari CPU/RAM'i, limit ise container'ın aşamayacağı üst sınırı söyler.
