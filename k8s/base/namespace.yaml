@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: meldehub-dev
+  labels:
+    app.kubernetes.io/name: meldehub
+    app.kubernetes.io/part-of: meldehub
+    environment: development

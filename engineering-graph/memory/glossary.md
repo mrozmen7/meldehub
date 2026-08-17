@@ -80,3 +80,14 @@ Agent'lar ve insanlar aynı dili konuşsun diye. Belirsizlik varsa bu dosya hake
 - **Meldung (ihbar):** Vatandaştan gelen bir bildirim (çukur, arıza, şikâyet).
 - **Vaka (case):** İhbarın sisteme düşmüş, yönlendirilmiş hali.
 - **SLA:** Bir vakanın çözülmesi gereken azami süre.
+
+## Kubernetes terimleri
+- **Kubernetes (K8s):** Container'lı uygulamaların istenen sayıda, istenen durumda çalışmasını yöneten platform. Bir hata sonrası Pod'u yeniden oluşturabilir; uygulama kodunun yerine iş kuralı yazmaz.
+- **Cluster (küme):** Kubernetes'in yönettiği makineler ve yönetim bileşenlerinin tamamı. Yerelde Docker Desktop tek node'lu bir cluster sağlar.
+- **Node (makine):** Pod'ların üzerinde çalıştığı fiziksel veya sanal makine. Yerel cluster'da `docker-desktop` tek node'dur.
+- **Pod:** Kubernetes'in planladığı en küçük çalıştırma birimi; çoğu MeldeHub bileşeninde bir ana container içerir.
+- **Namespace (ad alanı):** Aynı cluster içinde kaynakları mantıksal olarak ayıran çalışma alanı. `meldehub-dev`, MeldeHub yerel geliştirme kaynaklarının sınırıdır; güvenlik sınırı değildir.
+- **Manifest:** Kubernetes'e “hangi kaynağın hangi durumda olmasını istiyorum?” diyen YAML dosyası. `k8s/base/namespace.yaml` bir manifesttir.
+- **Desired state (istenen durum):** YAML ile tarif edilen hedef durum. Kubernetes denetleyicileri gerçek durumu bu hedefe yaklaştırmaya çalışır.
+- **kubectl:** İnsan veya CI'ın Kubernetes API'sine manifest uygulamak ve kaynak durumunu görmek için kullandığı komut satırı istemcisi.
+- **GitOps:** İstenen durumun Git'te tutulduğu, onaylı değişikliklerin bir teslim sistemi tarafından kümeye uzlaştırıldığı operasyon yaklaşımı. Yerel eğitimdeki doğrudan `kubectl apply` bunun production karşılığı değildir.
