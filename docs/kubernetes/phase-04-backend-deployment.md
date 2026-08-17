@@ -24,7 +24,8 @@ tanımı ve doğru liveness/readiness probe sözleşmesi oluşturmak.
 1. `backend-deployment.yaml` Kubernetes API server-side dry-run doğrulamasından geçer.
 2. Liveness, readiness ve startup probe farklı amaçlarla tanımlıdır.
 3. Liveness dış bağımlılık kesintisinde Pod'u yeniden başlatmaz; readiness ise
-   DB veya Kafka yokken Pod'a trafik gönderilmesini engeller.
+   DB yokken Pod'a trafik gönderilmesini engeller. Kafka kesintisi outbox
+   tarafından telafi edildiği için backend'i trafikten çıkarmaz.
 4. Deployment, non-root kullanıcı, kaynak request/limit ve rolling update
    stratejisi tanımlar.
 5. Tüm Java ve Angular kalite kapıları ile security scan yeşildir.

@@ -16,8 +16,9 @@ restart fırtınasına yol açabilir.
 1. Backend Deployment iki replica ve `RollingUpdate` (`maxUnavailable: 0`,
    `maxSurge: 1`) ile tanımlanır.
 2. Spring Boot `/livez` yalnızca process canlılığını temsil eder; liveness ve
-   startup probe bunu kullanır. `/readyz`, readiness state ile DB ve Kafka
-   health'ini içerir; Service yalnızca hazır Pod'lara trafik yollar.
+   startup probe bunu kullanır. `/readyz`, readiness state ile DB health'ini
+   içerir; Service yalnızca hazır Pod'lara trafik yollar. Kafka outbox ile
+   telafi edilebilir olduğundan Kafka health'i readiness'e alınmaz.
 3. Pod, image'daki doğrulanmış `999:999` non-root kullanıcısıyla, varsayılan
    seccomp profili, düşürülmüş Linux capability'leri ve salt-okunur root
    dosya sistemiyle çalışır. Java için yazılabilir `/tmp` emptyDir sağlanır.
@@ -29,7 +30,8 @@ restart fırtınasına yol açabilir.
 ## Sonuçlar
 
 - (+) Rolling update'te hazır backend sayısı düşmez; kullanıcı trafiği kesilmez.
-- (+) Kafka/DB kesintisi Pod öldürme döngüsüne değil, trafikten çıkarılmaya yol açar.
+- (+) DB kesintisi Pod öldürme döngüsüne değil, trafikten çıkarılmaya yol açar;
+  Kafka kesintisinde outbox ile vaka kabulü devam eder.
 - (+) Gizli değerler image, Git ve plain YAML içinde bulunmaz.
 - (-) İki replica kaynak tüketimini artırır; request/limit değerleri yerel başlangıç
   profili olup production'da ölçüm ve load test ile yeniden ayarlanmalıdır.

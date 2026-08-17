@@ -55,4 +55,6 @@ management:
         add-additional-paths: true
       group:
         readiness:
-          include: readinessState,db,kafka
+          # Outbox Kafka kesintisini telafi eder; vaka yazımı DB ile güvenle
+          # sürdüğü için Kafka readiness bağımlılığı değildir.
+          include: readinessState,db
