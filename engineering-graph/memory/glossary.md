@@ -98,3 +98,8 @@ Agent'lar ve insanlar aynı dili konuşsun diye. Belirsizlik varsa bu dosya hake
 - **Readiness probe (hazırlık yoklaması):** Pod trafik almaya hazır mı? Başarısızsa Pod çalışır kalır ama Service trafik göndermez.
 - **Startup probe (başlangıç yoklaması):** Yavaş açılan uygulamaya başlangıç süresi tanır; başarılı olana kadar liveness/readiness kararlarını erteler.
 - **Resource request/limit:** Request scheduler'a Pod için ayrılması gereken asgari CPU/RAM'i, limit ise container'ın aşamayacağı üst sınırı söyler.
+- **Service:** Pod'ların değişken IP'lerinin önünde duran sabit ağ adı ve trafik yönlendirme nesnesi. Pod üretmez; selector ile bulduğu Ready Pod endpoint'lerine istek yollar.
+- **ClusterIP:** Varsayılan Service türü. Service'e yalnızca aynı Kubernetes cluster'ından erişilebilir; internete port açmaz.
+- **Selector:** Service veya Deployment'ın bir kaynak grubunu etiketlerine bakarak seçme kuralı. Yanlış selector boş endpoint üretir.
+- **EndpointSlice:** Kubernetes'in bir Service'in hangi Ready Pod IP/portlarına trafik gönderebileceğini tuttuğu kayıt. Eski `Endpoints` nesnesinin ölçeklenebilir karşılığıdır.
+- **Kubernetes DNS:** Cluster içi isim çözümleme sistemi. Örneğin aynı namespace'teki bir Pod `meldehub-backend` adıyla backend Service'ini bulur.
