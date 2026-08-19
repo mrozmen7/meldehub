@@ -23,7 +23,7 @@ import java.util.Map;
  *
  *   POST /api/auth/login          → herkese açık (token buradan alınır)
  *   /v3/api-docs/**, /swagger-ui/** → herkese açık (API dokümantasyonu)
- *   /actuator/health              → herkese açık (Docker healthcheck bunu çağırır)
+ *   /actuator/health, /livez, /readyz → herkese açık (Docker/Kubernetes probe'ları)
  *   POST /api/cases               → CITIZEN veya OPERATOR (ihbar verme)
  *   GET /api/cases/**             → sadece OPERATOR (vaka listesi/detay)
  *   PATCH /api/cases/**           → sadece OPERATOR (durum yönetimi)
@@ -53,7 +53,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                        .requestMatchers("/actuator/health").permitAll()
+                        // Kubernetes node'u probe çağrısında JWT taşımaz. Bu uçlar yalnızca
+                        // sağlık durumu döndürür; iş verisi veya yönetim işlemi açmaz.
+                        .requestMatchers("/actuator/health", "/livez", "/readyz").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/cases").hasAnyRole("CITIZEN", "OPERATOR")
                         .requestMatchers(HttpMethod.GET, "/api/cases", "/api/cases/**").hasRole("OPERATOR")
                         .requestMatchers(HttpMethod.PATCH, "/api/cases/**").hasRole("OPERATOR")

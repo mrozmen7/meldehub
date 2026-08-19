@@ -103,3 +103,10 @@ Agent'lar ve insanlar aynı dili konuşsun diye. Belirsizlik varsa bu dosya hake
 - **Selector:** Service veya Deployment'ın bir kaynak grubunu etiketlerine bakarak seçme kuralı. Yanlış selector boş endpoint üretir.
 - **EndpointSlice:** Kubernetes'in bir Service'in hangi Ready Pod IP/portlarına trafik gönderebileceğini tuttuğu kayıt. Eski `Endpoints` nesnesinin ölçeklenebilir karşılığıdır.
 - **Kubernetes DNS:** Cluster içi isim çözümleme sistemi. Örneğin aynı namespace'teki bir Pod `meldehub-backend` adıyla backend Service'ini bulur.
+- **ConfigMap:** Gizli olmayan çalışma zamanı ayarlarını (adres, özellik bayrağı gibi) Pod'a vermek için Kubernetes nesnesi. Şifre veya token saklanmaz.
+- **Secret:** Parola, token ve anahtar gibi gizli çalışma zamanı verisi için Kubernetes nesnesi. Base64 şifreleme değildir; production'da erişim denetimi ve harici secret yöneticisi gerekir.
+- **StatefulSet:** PostgreSQL veya Kafka gibi sabit Pod adı ve kalıcı disk isteyen uygulamaları yöneten Kubernetes kaynağı. Deployment'tan farklı olarak kimlik ve sıralı yaşam döngüsü sağlar.
+- **PersistentVolumeClaim (PVC):** Pod'un istediği kalıcı diski tarif eden talep. Pod yeniden oluşsa da aynı PVC bağlanırsa veri korunur.
+- **Headless Service:** `clusterIP: None` olan Service. Trafiği tek sanal IP'ye dağıtmak yerine StatefulSet Pod'larına DNS kimliği sağlar.
+- **KRaft:** Kafka'nın ZooKeeper olmadan controller quorum ile kendi metadata'sını yönettiği çalışma modu.
+- **Health endpoint (sağlık ucu):** Uygulamanın canlılık veya trafik almaya hazırlık durumunu döndüren sınırlı HTTP yolu. Kubernetes kubelet'i kullanıcı JWT'si taşımadığı için `/livez` ve `/readyz` anonim, minimal yanıt vermelidir.

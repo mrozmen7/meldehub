@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: meldehub-runtime-config
+  namespace: meldehub-dev
+  labels:
+    app.kubernetes.io/name: meldehub
+    app.kubernetes.io/part-of: meldehub
+data:
+  database-name: meldehub # DB adi ( Bunlar hic biri gizli degil)
+  database-url: jdbc:postgresql://meldehub-postgres:5432/meldehub # DB’nin Kubernetes içi adresi
+  kafka-bootstrap-servers: meldehub-kafka:9092 # Kafka’nin Kubernetes içi adresi
+
+
+# Gizli olmayan bilgiler için ConfigMap yerine Secret kullanılması önerilir.

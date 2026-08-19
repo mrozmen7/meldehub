@@ -41,7 +41,10 @@ spec:
               protocol: TCP
           env:
             - name: DB_URL
-              value: jdbc:postgresql://meldehub-postgres:5432/meldehub
+              valueFrom:
+                configMapKeyRef:
+                  name: meldehub-runtime-config
+                  key: database-url
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
@@ -53,7 +56,10 @@ spec:
                   name: meldehub-backend-runtime
                   key: db-password
             - name: KAFKA_BOOTSTRAP_SERVERS
-              value: meldehub-kafka:9092
+              valueFrom:
+                configMapKeyRef:
+                  name: meldehub-runtime-config
+                  key: kafka-bootstrap-servers
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:

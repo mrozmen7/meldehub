@@ -2,11 +2,13 @@
 # Testler burada KOŞMAZ (-DskipTests): test + coverage gate CI'da çalışır (ADR-0003/0004).
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
-# Bağımlılıkları önce indir: pom değişmedikçe Docker layer cache çalışır
 COPY pom.xml .
-RUN mvn -q -B dependency:go-offline
 COPY src ./src
-RUN mvn -q -B package -DskipTests
+# Maven bağımlılıkları BuildKit cache'de tutulur. `dependency:go-offline`
+# bazı plugin çözümlemelerinde gereğinden uzun bloklanabildiği için doğrudan
+# package aşaması kullanılır; CI test/coverage'i ayrıca zorunlu gate'tir.
+RUN --mount=type=cache,target=/root/.m2 \
+    mvn -q -B -DskipTests package
 
 # ---- Çalıştırma aşaması ----
 FROM eclipse-temurin:21-jre

@@ -141,8 +141,10 @@ class SecurityIntegrationTest {
 
     @Test
     void healthVeApiDocsAnonimErisilebilir() throws Exception {
-        // Docker healthcheck /actuator/health'i tokensuz çağırır — açık kalmalı
+        // Docker/Kubernetes probe'ları token taşımaz; sağlık uçları açık kalmalı.
         mvc.perform(get("/actuator/health")).andExpect(status().isOk());
+        mvc.perform(get("/livez")).andExpect(status().isOk());
+        mvc.perform(get("/readyz")).andExpect(status().isOk());
         mvc.perform(get("/v3/api-docs")).andExpect(status().isOk());
     }
 }
